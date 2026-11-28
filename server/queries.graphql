@@ -26,6 +26,24 @@ query AllClassroomsLists{
 #         "classrooms": [
 #             {"building": "Packard", "roomNumber": "101", "capacity": 500 },
 #             {"building": "Howard", "roomNumber": "100", "capacity": 300 }
-#         ] 
-#     } 
+#         ]
+#     }
+# }
+
+query AllDepartments {
+    departments {
+        id
+        name
+        building
+        budget
+    }
+}
+
+# {
+#     "data": {
+#         "departments": [
+#             {"id": "Chemistry", "name": "Chemistry", "building": "Morse", "budget": 500000.38 },
+#             {"id": "Physics", "name": "Physics", "building": "Code", "budget": 40000.38 }
+#         ]
+#     }
 # }
