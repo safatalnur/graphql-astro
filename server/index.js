@@ -39,36 +39,6 @@ const departments = [
     },
 ];
 
-const instructors = [
-    {
-        id: "01",
-        name: "Razia Rashed",
-        deptName: "Chemistry",
-        salary: 360599.99,
-    },
-    {
-        id: "02",
-        name: "Aniya Amah Alnur",
-        deptName: "Physics",
-        salary: 29999.99,
-    },
-];
-
-const courses = [
-    {
-        id: "01",
-        title: "Introduction to Chemistry",
-        deptName: "Chemistry",
-        credits: 3,
-    },
-    {
-        id: "02",
-        title: "Introduction to Physics",
-        deptName: "Physics",
-        credits: 3,
-    },
-];
-
 const resolvers = {
     Query: {
         students: async () => {
@@ -84,8 +54,28 @@ const resolvers = {
         },
         classrooms: () => classrooms,
         departments: () => departments,
-        instructors: () => instructors,
-        courses: () => courses,
+        instructors: async () => {
+            const [rows] = await pool.query(`
+                SELECT
+                    ID AS id,
+                    name,
+                    dept_name AS deptName,
+                    salary
+                FROM instructor
+            `);
+            return rows;
+        },
+        courses: async () => {
+            const [rows] = await pool.query(`
+                SELECT 
+                    course_id AS id,
+                    title,
+                    dept_name AS deptName,
+                    credits
+                FROM course
+            `);
+            return rows;
+        },
     },
 };
 
