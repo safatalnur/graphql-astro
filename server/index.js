@@ -2,26 +2,12 @@ import { ApolloServer } from "@apollo/server";
 import { startStandaloneServer } from "@apollo/server/standalone";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
+import pool from "./db.js";
 
 const typeDefs = readFileSync(
     join(import.meta.dirname, "./schema.graphql"),
     "utf-8",
 );
-
-const students = [
-    {
-        id: "01",
-        name: "Safat",
-        deptName: "Chemistry",
-        totalCredits: 10,
-    },
-    {
-        id: "02",
-        name: "Azan",
-        deptName: "Physics",
-        totalCredits: 18,
-    },
-];
 
 const classrooms = [
     {
@@ -85,7 +71,17 @@ const courses = [
 
 const resolvers = {
     Query: {
-        students: () => students,
+        students: async () => {
+            const [rows] = await pool.query(`
+                SELECT 
+                    ID AS id, 
+                    name, 
+                    dept_name AS deptName, 
+                    tot_cred AS totalCredits 
+                FROM student  
+            `);
+            return rows;
+        },
         classrooms: () => classrooms,
         departments: () => departments,
         instructors: () => instructors,
