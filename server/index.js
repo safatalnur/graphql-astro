@@ -9,51 +9,41 @@ const typeDefs = readFileSync(
     "utf-8",
 );
 
-const classrooms = [
-    {
-        id: "Packard-101",
-        building: "Packard",
-        roomNumber: "101",
-        capacity: 500,
-    },
-    {
-        id: "Hewlett-100",
-        building: "Hewlett",
-        roomNumber: "100",
-        capacity: 1000,
-    },
-];
-
-const departments = [
-    {
-        id: "Chemistry",
-        name: "Chemistry",
-        building: "Morse",
-        budget: 500000.38,
-    },
-    {
-        id: "Physics",
-        name: "Physics",
-        building: "Code",
-        budget: 40000.38,
-    },
-];
-
 const resolvers = {
     Query: {
         students: async () => {
             const [rows] = await pool.query(`
-                SELECT 
-                    ID AS id, 
-                    name, 
-                    dept_name AS deptName, 
-                    tot_cred AS totalCredits 
-                FROM student  
+                SELECT
+                    ID AS id,
+                    name,
+                    dept_name AS deptName,
+                    tot_cred AS totalCredits
+                FROM student
             `);
             return rows;
         },
-        classrooms: () => classrooms,
-        departments: () => departments,
+        classrooms: async () => {
+            const [rows] = await pool.query(`
+                SELECT
+                    CONCAT(building, '-', room_number) AS id,
+                    building,
+                    room_number AS roomNumber,
+                    capacity
+                FROM classroom
+            `);
+            return rows;
+        },
+        departments: async () => {
+            const [rows] = await pool.query(`
+                SELECT
+                    dept_name AS id,
+                    dept_name AS name,
+                    building,
+                    budget
+                FROM department
+            `);
+            return rows;
+        },
         instructors: async () => {
             const [rows] = await pool.query(`
                 SELECT
@@ -67,7 +57,7 @@ const resolvers = {
         },
         courses: async () => {
             const [rows] = await pool.query(`
-                SELECT 
+                SELECT
                     course_id AS id,
                     title,
                     dept_name AS deptName,
