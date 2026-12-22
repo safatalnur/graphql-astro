@@ -4,6 +4,7 @@ type Student {
     name: String!
     deptName: String
     totalCredits: Int
+    department: Department
 }
 
 # Course Type
@@ -28,6 +29,7 @@ type Department {
     name: String!
     building: String
     budget: Float
+    students: [Student!]!
 }
 
 # Classroom Type

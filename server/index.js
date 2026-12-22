@@ -67,6 +67,40 @@ const resolvers = {
             return rows;
         },
     },
+    Student: {
+        department: async (parent) => {
+            const [rows] = await pool.query(
+                `
+                SELECT
+                    dept_name AS id,
+                    dept_name AS name,
+                    building,
+                    budget
+                FROM department
+                WHERE dept_name = ?
+                `,
+                [parent.deptName],
+            );
+            return rows[0];
+        },
+    },
+    Department: {
+        students: async (parent) => {
+            const [rows] = await pool.query(
+                `
+                SELECT
+                    ID AS id,
+                    name,
+                    dept_name AS deptName,
+                    tot_cred AS totalCredits
+                FROM student
+                WHERE dept_name = ?
+                `,
+                [parent.name],
+            );
+            return rows;
+        },
+    },
 };
 
 const server = new ApolloServer({
