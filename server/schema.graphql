@@ -5,6 +5,7 @@ type Student {
     deptName: String
     totalCredits: Int
     department: Department
+    courses: [Course!]!
 }
 
 # Course Type

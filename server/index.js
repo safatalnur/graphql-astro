@@ -83,6 +83,19 @@ const resolvers = {
             );
             return rows[0];
         },
+        courses: async (parent) => {
+            const [rows] = await pool.query(
+                `
+                SELECT DISTINCT c.course_id AS id, c.title, c.dept_name AS deptName, c.credits
+                FROM takes t
+                JOIN course c
+                ON t.course_id = c.course_id
+                WHERE t.ID = ?
+                `,
+                [parent.id],
+            );
+            return rows;
+        },
     },
     Department: {
         students: async (parent) => {
